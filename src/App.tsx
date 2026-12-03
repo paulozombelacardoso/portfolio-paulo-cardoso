@@ -1048,6 +1048,7 @@ export default function App() {
           title={activeExperience.role}
           badge={activeExperience.period}
           subtitle={`${activeExperience.company} — ${activeExperience.location}`}
+          logo={activeExperience.companyLogo}
         >
           {/* Galeria de Fotos da Equipa / Hackathon (se existir) */}
           {activeExperience.photos && activeExperience.photos.length > 0 && (

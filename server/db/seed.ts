@@ -158,7 +158,7 @@ async function seedExperiences() {
     `INSERT INTO experiences
      (id, company, company_logo_url, contract_type, location, start_date, end_date, is_current,
       content, technologies, photos, certificate_file, certificate_label, published, sort_order, created_at, updated_at)
-     VALUES (?, ?, '', ?, ?, NULL, NULL, ?, ?, ?, ?, ?, ?, TRUE, ?, ?, ?)`
+     VALUES (?, ?, ?, ?, ?, NULL, NULL, ?, ?, ?, ?, ?, ?, TRUE, ?, ?, ?)`
   );
 
   for (const [index, experience] of experiences.entries()) {
@@ -166,6 +166,7 @@ async function seedExperiences() {
     await insert.run(
       experience.id,
       experience.company,
+      experience.companyLogo || "",
       experience.role.toLowerCase().includes("freelancer") ? "freelance" : "other",
       experience.location,
       experience.period.toLowerCase().includes("presente"),

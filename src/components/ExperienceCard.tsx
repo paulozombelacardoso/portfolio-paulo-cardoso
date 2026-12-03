@@ -58,7 +58,18 @@ export function ExperienceCard({
           <div className="exp-header">
             <div>
               <h3 className="exp-role">{experience.role}</h3>
-              <h4 className="exp-company">{experience.company}</h4>
+              <h4 className="exp-company">
+                {experience.companyLogo && (
+                  <img
+                    src={experience.companyLogo}
+                    alt=""
+                    aria-hidden="true"
+                    className="exp-company-logo"
+                    loading="lazy"
+                  />
+                )}
+                <span>{experience.company}</span>
+              </h4>
             </div>
             <span className="exp-arrow" aria-hidden="true">
               <ArrowUpRight size={18} />

@@ -280,6 +280,7 @@ export interface Experience {
   id: string;
   role: string;
   company: string;
+  companyLogo?: string;
   period: string;
   location: string;
   summary: string;
@@ -295,6 +296,7 @@ export const experiences: Experience[] = [
     id: "kupala",
     role: "Backend Developer (Freelancer)",
     company: "Kupala Solution",
+    companyLogo: "kupala/kupala-perfil-verde.png",
     period: "06/2024 – Presente",
     location: "Luanda, Angola",
     summary:
@@ -306,7 +308,8 @@ export const experiences: Experience[] = [
       "Modelação e integração de bases de dados PostgreSQL com Prisma ORM, garantindo integridade e alto rendimento de consultas.",
       "Conteinerização de aplicações com Docker, padronizando ambientes de desenvolvimento e facilitando o deployment."
     ],
-    tech: ["NestJS", "TypeScript", "Node.js", "PostgreSQL", "Prisma ORM", "Docker", "JWT", "OAuth2", "REST APIs"]
+    tech: ["NestJS", "TypeScript", "Node.js", "PostgreSQL", "Prisma ORM", "Docker", "JWT", "OAuth2", "REST APIs"],
+    photos: ["kupala/kupala-site.png"]
   },
   {
     id: "hackathon-tourism",

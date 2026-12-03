@@ -7,6 +7,7 @@ interface DetailModalProps {
   title: string;
   badge?: string;
   subtitle?: string;
+  logo?: string;
   children: React.ReactNode;
 }
 
@@ -16,6 +17,7 @@ export function DetailModal({
   title,
   badge,
   subtitle,
+  logo,
   children
 }: DetailModalProps) {
   const modalContentRef = useRef<HTMLDivElement>(null);
@@ -77,7 +79,12 @@ export function DetailModal({
             <h2>{title}</h2>
             {badge && <span className="modal-badge">{badge}</span>}
           </div>
-          {subtitle && <p className="modal-subtitle">{subtitle}</p>}
+          {subtitle && (
+            <p className="modal-subtitle">
+              {logo && <img src={logo} alt="" aria-hidden="true" className="modal-subtitle-logo" />}
+              <span>{subtitle}</span>
+            </p>
+          )}
         </header>
 
         <div className="modal-body">{children}</div>

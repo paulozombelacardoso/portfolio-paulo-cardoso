@@ -1196,6 +1196,17 @@ nav a.act {
   font-weight: 500;
   color: var(--ac);
   margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exp-company-logo {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  object-fit: cover;
 }
 
 .exp-arrow {
@@ -1865,6 +1876,17 @@ nav a.act {
   font-size: 13px;
   color: var(--mut);
   margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-subtitle-logo {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  object-fit: cover;
 }
 
 .modal-body {
