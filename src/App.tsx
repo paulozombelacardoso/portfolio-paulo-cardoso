@@ -887,6 +887,10 @@ export default function App() {
             <a href={currentProfile.cvFile} download={currentProfile.cvDownload}>
               CV (PDF)
             </a>
+            &bull;
+            <a href="/admin" rel="nofollow">
+              Admin
+            </a>
           </div>
         </div>
       </footer>
