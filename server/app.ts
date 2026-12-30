@@ -116,6 +116,8 @@ export function createApp() {
           next();
           return;
         }
+        const known = req.path === "/" || /^\/admin(\/|$)/.test(req.path);
+        if (!known) res.status(404);
         res.sendFile(path.join(config.distDir, "index.html"));
       })
     );

@@ -834,6 +834,8 @@ export default function App() {
                     src={currentProfile.photo}
                     alt={`Fotografia de ${currentProfile.name}`}
                     className="hero-photo"
+                    width={806}
+                    height={806}
                     onError={() => setPhotoError(true)}
                   />
                 ) : (
@@ -880,15 +882,10 @@ export default function App() {
             <a href={currentProfile.cvFile} download={currentProfile.cvDownload}>
               CV (PDF)
             </a>
-            {/* O painel só existe quando a API está disponível (não no deploy estático). */}
-            {portfolio.source === "api" && (
-              <>
-                &bull;
-                <a href="/admin" rel="nofollow">
-                  Admin
-                </a>
-              </>
-            )}
+            &bull;
+            <a href="/admin" rel="nofollow">
+              Admin
+            </a>
           </div>
         </div>
       </footer>

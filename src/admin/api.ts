@@ -66,11 +66,11 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     }
   }
 
-  if (!response.ok && !data && response.status >= 500) {
-    // Resposta sem JSON = não veio da API (ex.: proxy do Vite sem backend na porta 4000).
+  if (!response.ok && !data && (response.status >= 500 || response.status === 404 || response.status === 405)) {
+    // Resposta sem JSON = não veio da API (ex.: proxy do Vite sem backend na porta 4000, ou site estático no Vercel).
     throw new ApiRequestError(
       response.status,
-      "A API não está acessível. Verifique se o servidor backend está a correr (make api).",
+      "O servidor do painel não está disponível neste endereço. O login só funciona com a API a correr.",
       "API_UNREACHABLE"
     );
   }

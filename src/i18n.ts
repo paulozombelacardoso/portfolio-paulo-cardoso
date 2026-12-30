@@ -120,6 +120,12 @@ export interface Translations {
     rights: string;
     backToTop: string;
   };
+  notFound: {
+    title: string;
+    text: string;
+    home: string;
+    contact: string;
+  };
 }
 
 export const translations: Record<Lang, Translations> = {
@@ -249,6 +255,12 @@ export const translations: Record<Lang, Translations> = {
     footer: {
       rights: "Todos os direitos reservados.",
       backToTop: "Voltar ao topo"
+    },
+    notFound: {
+      title: "Página não encontrada",
+      text: "O endereço pode estar errado ou a página já não existe.",
+      home: "Voltar ao início",
+      contact: "Contactar"
     }
   },
   en: {
@@ -377,6 +389,12 @@ export const translations: Record<Lang, Translations> = {
     footer: {
       rights: "All rights reserved.",
       backToTop: "Back to top"
+    },
+    notFound: {
+      title: "Page not found",
+      text: "The address may be wrong, or the page no longer exists.",
+      home: "Back to home",
+      contact: "Contact me"
     }
   }
 };

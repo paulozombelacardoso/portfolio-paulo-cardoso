@@ -2456,17 +2456,15 @@ nav a,
     padding-top: 104px;
   }
 
+  /* Tablet: a foto fica ao lado do texto */
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 32px;
   }
 
   .hero-image-wrap {
-    justify-content: flex-start;
-  }
-
-  .photo-container,
-  .photo-container:hover {
-    width: 148px;
+    order: 0;
+    align-self: start;
   }
 
   .motion-block {
@@ -2489,6 +2487,26 @@ nav a,
 }
 
 @media (max-width: 640px) {
+  /* Telemóvel: a foto ocupa a largura do texto, enquadrada da cabeça ao peito */
+  .hero-section {
+    padding-top: 88px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-image-wrap {
+    order: -1;
+  }
+
+  .photo-container,
+  .photo-container:hover {
+    max-width: none;
+    aspect-ratio: 5 / 4;
+  }
+
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2543,4 +2561,64 @@ nav a,
   .logo-name {
     display: none;
   }
+}
+
+/* O rosto está ligeiramente à esquerda do centro da fotografia */
+.hero-photo {
+  object-position: 47% 0;
+}
+
+/* Página 404 */
+.nf {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.nf-top {
+  padding: 20px 0;
+}
+
+.nf-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 0 96px;
+}
+
+.nf-code {
+  font-size: clamp(112px, 26vw, 280px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  margin: 0 0 36px -0.04em;
+}
+
+.nf-title {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.nf-text {
+  color: var(--mut);
+  font-size: 17px;
+  max-width: 46ch;
+  margin: 0 0 12px;
+}
+
+.nf-path {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--mut);
+  overflow-wrap: anywhere;
+  margin: 0 0 32px;
 }
