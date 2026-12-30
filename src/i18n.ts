@@ -13,6 +13,7 @@ export interface Translations {
   hero: {
     badge: string;
     viewProjects: string;
+    contact: string;
     downloadCv: string;
   };
   about: {
@@ -36,6 +37,17 @@ export interface Translations {
     kicker: string;
     title: string;
     desc: string;
+    contribution: string;
+    inDevelopment: string;
+    visit: string;
+    visitRestricted: string;
+    detailsAndVideo: string;
+    motionTitle: string;
+    motionDesc: string;
+    motionCaption: string;
+    otherTitle: string;
+    otherDesc: string;
+    plannedFeatures: string;
     viewDetails: string;
     code: string;
     videoDemo: string;
@@ -69,6 +81,10 @@ export interface Translations {
   education: {
     kicker: string;
     title: string;
+    momentsTitle: string;
+    momentImel: string;
+    momentImelAlt: string;
+    momentAngotic: string;
     certsHeading: string;
     confirmed: string;
     viewDoc: string;
@@ -111,42 +127,54 @@ export const translations: Record<Lang, Translations> = {
     nav: {
       home: "Início",
       about: "Sobre",
-      stack: "Stack",
+      stack: "Competências",
       projects: "Projectos",
       experience: "Experiência",
       education: "Formação",
       contact: "Contacto"
     },
     hero: {
-      badge: "Software Engineer • 42 Luanda",
+      badge: "Full-Stack Software Developer • 42 Luanda",
       viewProjects: "Ver projectos",
+      contact: "Contactar",
       downloadCv: "Descarregar CV"
     },
     about: {
       kicker: "Trajectória",
       title: "Sobre mim",
       lead:
-        "A minha formação conjuga a disciplina e organização da Informática de Gestão no IMEL com a exigência técnica, autonomia e resolução contínua de problemas da 42 Luanda.",
+        "Desenvolvo aplicações web completas: desenho a interface, construo a API, modelo os dados e ponho o produto em produção.",
       text:
-        "",
-      meta1Title: "Backend & APIs",
-      meta1Desc: "Arquitecturas modulares, autenticação JWT/OAuth2 e Clean Architecture.",
-      meta2Title: "DevOps & Linux",
-      meta2Desc: "Ambientes Docker multi-serviços, redes POSIX e administração de servidores.",
-      meta3Title: "Inteligência Artificial",
-      meta3Desc: "Pesquisa semântica, engenharia de prompts e participação premiada em hackathons."
+        "Na Kupala Solution crio produtos digitais para empresas. Na D.S.M.VAZ dou suporte à infraestrutura e ajudo a digitalizar processos internos. Estudo Engenharia de Software na 42 Luanda e formei-me em Informática de Gestão no IMEL, o que me ajuda a ligar o código às necessidades do negócio.",
+      meta1Title: "Produto e interface",
+      meta1Desc: "Websites e aplicações responsivas em React e Next.js, com atenção à navegação e à comunicação visual.",
+      meta2Title: "APIs e dados",
+      meta2Desc: "APIs REST em Node.js e NestJS, autenticação e bases de dados relacionais.",
+      meta3Title: "Infraestrutura e IA",
+      meta3Desc: "Linux, Docker, redes e suporte a empresas, com integração de APIs de IA quando resolvem o problema."
     },
     stack: {
       kicker: "Competências",
-      title: "Stack tecnológica",
+      title: "Competências técnicas",
       desc:
-        "Tecnologias e ferramentas que utilizo no desenvolvimento diário de software, infraestruturas e APIs."
+        "Tecnologias que aplico nos projectos e no trabalho apresentados nesta página."
     },
     projects: {
       kicker: "Trabalho Real",
       title: "Projectos em destaque",
       desc:
-        "Seleção de sistemas, infraestruturas e aplicações full-stack com decisões de engenharia documentadas. Clique num projecto para ver detalhes, demonstrações em vídeo e arquitectura.",
+        "Produtos e sistemas criados para marcas e empresas reais.",
+      contribution: "O que fiz",
+      inDevelopment: "Em desenvolvimento. Versão online com acesso reservado.",
+      visit: "Visitar website",
+      visitRestricted: "Abrir (acesso reservado)",
+      detailsAndVideo: "Detalhes e vídeo",
+      motionTitle: "Motion design",
+      motionDesc: "Vídeos que criei para apresentar e promover os produtos.",
+      motionCaption: "Vídeo de apresentação",
+      otherTitle: "Outros projectos",
+      otherDesc: "Projectos da 42 Luanda, do IMEL e de hackathons.",
+      plannedFeatures: "Funcionalidades previstas",
       viewDetails: "Ver detalhes",
       code: "Código",
       videoDemo: "Demonstração em Vídeo",
@@ -163,7 +191,7 @@ export const translations: Record<Lang, Translations> = {
       kicker: "Carreira & Inovação",
       title: "Experiência profissional",
       desc:
-        "Desenvolvimento backend no sector privado e liderança técnica em equipas vencedoras de hackathons de inteligência artificial.",
+        "Desenvolvimento full-stack, suporte tecnológico a empresas e duas equipas vencedoras em inovação com IA.",
       galleryHeading: "Registo Fotográfico",
       clickToEnlarge: "Clique numa foto para ampliar",
       certHeading: "Certificado Oficial da Conquista",
@@ -182,7 +210,11 @@ export const translations: Record<Lang, Translations> = {
     education: {
       kicker: "Educação Contínua",
       title: "Formação e certificados",
-      certsHeading: "Certificações e Documentos Confirmados",
+      momentsTitle: "Momentos",
+      momentImel: "IMEL, Instituto Médio de Economia de Luanda",
+      momentImelAlt: "No IMEL, em Luanda",
+      momentAngotic: "No Angola ICT Forum",
+      certsHeading: "Certificados e documentos",
       confirmed: "Confirmado",
       viewDoc: "Ver documento",
       openOriginal: "Abrir documento original",
@@ -193,7 +225,7 @@ export const translations: Record<Lang, Translations> = {
       kicker: "Comunicação",
       title: "Contacto",
       desc:
-        "Tem um projecto em mente ou procura um Software Engineer para a sua equipa? Estou disponível para colaborar.",
+        "Tem um projecto em mente ou procura um Full-Stack Developer para a sua equipa? Estou disponível para colaborar.",
       directTitle: "Canais Directos",
       directSub: "Respondo rapidamente através de qualquer uma das vias abaixo:",
       emailLabel: "Email Principal",
@@ -223,42 +255,54 @@ export const translations: Record<Lang, Translations> = {
     nav: {
       home: "Home",
       about: "About",
-      stack: "Stack",
+      stack: "Skills",
       projects: "Projects",
       experience: "Experience",
       education: "Education",
       contact: "Contact"
     },
     hero: {
-      badge: "Software Engineer • 42 Luanda",
+      badge: "Full-Stack Software Developer • 42 Luanda",
       viewProjects: "View projects",
+      contact: "Contact me",
       downloadCv: "Download CV"
     },
     about: {
       kicker: "Background",
       title: "About me",
       lead:
-        "My background combines the discipline and organization of Management Informatics at IMEL with the technical rigor, autonomy, and continuous problem-solving of 42 Luanda.",
+        "I build complete web applications: I design the interface, build the API, model the data and take the product to production.",
       text:
-        "",
-      meta1Title: "Backend & APIs",
-      meta1Desc: "Modular architectures, JWT/OAuth2 authentication, and Clean Architecture.",
-      meta2Title: "DevOps & Linux",
-      meta2Desc: "Multi-service Docker environments, POSIX networking, and server administration.",
-      meta3Title: "Artificial Intelligence",
-      meta3Desc: "Semantic search, prompt engineering, and award-winning hackathon solutions."
+        "At Kupala Solution I create digital products for companies. At D.S.M.VAZ I support the infrastructure and help digitise internal processes. I study Software Engineering at 42 Luanda and trained in Management Informatics at IMEL, which helps me connect code to business needs.",
+      meta1Title: "Product and interface",
+      meta1Desc: "Responsive websites and applications in React and Next.js, with care for navigation and visual communication.",
+      meta2Title: "APIs and data",
+      meta2Desc: "REST APIs in Node.js and NestJS, authentication and relational databases.",
+      meta3Title: "Infrastructure and AI",
+      meta3Desc: "Linux, Docker, networking and company IT support, with AI APIs when they solve the problem."
     },
     stack: {
       kicker: "Skills",
-      title: "Tech stack",
+      title: "Technical skills",
       desc:
-        "Technologies and tools I use in daily software development, infrastructure, and APIs."
+        "Technologies I apply in the projects and work shown on this page."
     },
     projects: {
       kicker: "Real-world Work",
       title: "Featured projects",
       desc:
-        "Curated selection of systems, infrastructure, and full-stack applications with documented engineering decisions. Click on a project to view details, video demos, and architecture.",
+        "Products and systems created for real brands and companies.",
+      contribution: "What I did",
+      inDevelopment: "In development. Online version with restricted access.",
+      visit: "Visit website",
+      visitRestricted: "Open (restricted access)",
+      detailsAndVideo: "Details and video",
+      motionTitle: "Motion design",
+      motionDesc: "Videos I created to present and promote the products.",
+      motionCaption: "Presentation video",
+      otherTitle: "Other projects",
+      otherDesc: "Projects from 42 Luanda, IMEL and hackathons.",
+      plannedFeatures: "Planned features",
       viewDetails: "View details",
       code: "Code",
       videoDemo: "Video Demo",
@@ -275,7 +319,7 @@ export const translations: Record<Lang, Translations> = {
       kicker: "Career & Innovation",
       title: "Professional experience",
       desc:
-        "Backend development in the private sector and technical leadership in award-winning artificial intelligence hackathons.",
+        "Full-stack development, company IT support and two winning teams in AI innovation.",
       galleryHeading: "Photo Gallery",
       clickToEnlarge: "Click on a photo to enlarge",
       certHeading: "Official Certificate of Achievement",
@@ -294,7 +338,11 @@ export const translations: Record<Lang, Translations> = {
     education: {
       kicker: "Lifelong Learning",
       title: "Education & certificates",
-      certsHeading: "Certifications & Confirmed Documents",
+      momentsTitle: "Moments",
+      momentImel: "IMEL, Instituto Médio de Economia de Luanda",
+      momentImelAlt: "At IMEL, in Luanda",
+      momentAngotic: "At the Angola ICT Forum",
+      certsHeading: "Certificates and documents",
       confirmed: "Verified",
       viewDoc: "View document",
       openOriginal: "Open original document",
@@ -305,7 +353,7 @@ export const translations: Record<Lang, Translations> = {
       kicker: "Communication",
       title: "Contact",
       desc:
-        "Have a project in mind or looking for a Software Engineer for your team? I'm available to collaborate.",
+        "Have a project in mind or looking for a Full-Stack Developer for your team? I'm available to collaborate.",
       directTitle: "Direct Channels",
       directSub: "I respond quickly through any of the channels below:",
       emailLabel: "Primary Email",

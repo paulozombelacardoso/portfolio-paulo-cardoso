@@ -1,7 +1,7 @@
 export const defaultSections = [
   { key: "about", label: { pt: "Sobre", en: "About" }, visible: true, order: 10 },
-  { key: "stack", label: { pt: "Stack", en: "Stack" }, visible: true, order: 20 },
-  { key: "projects", label: { pt: "Projectos", en: "Projects" }, visible: true, order: 30 },
+  { key: "stack", label: { pt: "Competências", en: "Skills" }, visible: true, order: 30 },
+  { key: "projects", label: { pt: "Projectos", en: "Projects" }, visible: true, order: 20 },
   {
     key: "experience",
     label: { pt: "Experiência", en: "Experience" },
@@ -38,12 +38,12 @@ export const defaultSettings = {
   },
   sections: defaultSections,
   seo: {
-    title: "Paulo Cardoso — Software Engineer | Backend, DevOps & IA",
+    title: "Paulo Cardoso — Full-Stack Software Developer",
     description:
-      "Portefólio profissional de Paulo Cardoso — Software Engineer e estudante na 42 Luanda. Especialista em backend (NestJS, TypeScript), Docker, Linux e Inteligência Artificial.",
-    ogTitle: "Paulo Cardoso — Software Engineer",
+      "Portefólio de Paulo Cardoso, Full-Stack Software Developer em Luanda. Websites, aplicações web e sistemas internos, da interface à infraestrutura em produção.",
+    ogTitle: "Paulo Cardoso — Full-Stack Software Developer",
     ogDescription:
-      "Estudante de Engenharia de Software na 42 Luanda. Projectos (PharmIA, Inception, Minishell), competências técnicas, experiências e CV.",
+      "EMO.I, Mambos de Saúde, Kupala Solution e sistemas internos: projectos reais, competências e CV.",
     ogImage: ""
   },
   sitePublished: true,

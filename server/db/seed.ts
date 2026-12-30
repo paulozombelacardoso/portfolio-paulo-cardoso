@@ -105,7 +105,7 @@ async function seedProjects() {
     `INSERT INTO projects
      (id, slug, category, status, featured, cover_url, video_url, gallery, technologies, demo_url, github_url,
       started_at, completed_at, content, published, sort_order, created_at, updated_at)
-     VALUES (?, ?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?, TRUE, ?, ?, ?)`
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?, TRUE, ?, ?, ?)`
   );
 
   for (const [index, project] of projects.entries()) {
@@ -114,7 +114,8 @@ async function seedProjects() {
       project.id,
       project.id,
       project.category,
-      index < 2,
+      project.status || "completed",
+      Boolean(project.featured),
       project.coverImage || "",
       project.videoUrl || "",
       json(project.galleryImages || []),
@@ -127,6 +128,7 @@ async function seedProjects() {
           subtitle: project.subtitle,
           summary: project.summary,
           problem: project.problem,
+          contribution: project.contribution || [],
           architecture: project.architecture,
           features: project.features,
           learnings: project.learnings
@@ -137,6 +139,7 @@ async function seedProjects() {
               subtitle: english.subtitle,
               summary: english.summary,
               problem: english.problem,
+              contribution: english.contribution || [],
               architecture: english.architecture,
               features: english.features,
               learnings: english.learnings
@@ -282,8 +285,8 @@ async function seedSkills() {
   const categoryCount = ((await db.prepare("SELECT COUNT(*) AS count FROM skill_categories").get()) as { count: number }).count;
   if (categoryCount > 0) return;
 
-  const keys = ["languages", "backend", "database", "devops", "ai"];
-  const icons = ["Code2", "Server", "Database", "Terminal", "Sparkles"];
+  const keys = ["frontend", "backend", "database", "devops", "other"];
+  const icons = ["Layout", "Server", "Database", "Terminal", "Sparkles"];
   const insertCategory = db.prepare(
     `INSERT INTO skill_categories (id, name, description, icon, sort_order, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?)`
@@ -322,9 +325,7 @@ async function seedSkills() {
   }
 
   const extraCategories = [
-    { key: "frontend", pt: "Frontend", en: "Frontend", icon: "Layout", order: 60 },
-    { key: "tools", pt: "Ferramentas", en: "Tools", icon: "Wrench", order: 70 },
-    { key: "other", pt: "Outros", en: "Other", icon: "Layers", order: 80 }
+    { key: "tools", pt: "Ferramentas", en: "Tools", icon: "Wrench", order: 70 }
   ];
   for (const extra of extraCategories) {
     await insertCategory.run(
@@ -351,7 +352,7 @@ async function seedCourses() {
 
   await insert.run(
     "course-node-ai",
-    "Formação Técnica Especializada",
+    "Rocketseat",
     "course",
     null,
     "certificates/Certificate_Node.js com IA Generativa na prática.pdf",

@@ -1,4 +1,4 @@
-// Fonte central dos dados profissionais de Paulo Cardoso — Software Engineer
+// Fonte central dos dados profissionais de Paulo Cardoso — Full-Stack Software Developer
 import type { Lang } from "./i18n";
 import {
   profileEn,
@@ -30,15 +30,11 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Paulo Cardoso",
-  title: "Software Engineer | Backend & Systems",
-  lead: "Construo soluções de software, APIs e sistemas com foco em arquitectura, desempenho e resolução de problemas.",
-  rotatingLeads: [
-    "Construo soluções de software, APIs e sistemas com foco em arquitectura, desempenho e resolução de problemas.",
-    "Desenvolvo sistemas. Resolvo problemas. Otimizo soluções.",
-    "Transformo desafios técnicos em soluções escaláveis."
-  ],
+  title: "Full-Stack Software Developer",
+  lead: "Transformo problemas reais em produtos digitais completos, da interface à infraestrutura em produção.",
+  rotatingLeads: [],
   shortBio:
-    "",
+    "Desenvolvo websites, aplicações web e sistemas internos para empresas em Angola, e estudo Engenharia de Software na 42 Luanda.",
   location: "Luanda, Angola",
   email: "paulozombelacardoso@gmail.com",
   phone: "+244 943 126 619",
@@ -47,7 +43,7 @@ export const profile: Profile = {
   linkedin: "https://www.linkedin.com/in/paulo-cardoso-99772835b/",
   leetcode: "https://leetcode.com/u/PaulCard123/",
   codeforces: "https://codeforces.com/profile/Sunjinwoo42",
-  photo: "photo.png",
+  photo: "photo.webp",
   cvFile: "cv/Paulo_Cardoso_CV.pdf",
   cvDownload: "Paulo_Cardoso_CV.pdf"
 };
@@ -61,34 +57,72 @@ export interface StackCategory {
 
 export const stackCategories: StackCategory[] = [
   {
-    name: "Linguagens",
-    iconName: "Code2",
-    description: "Linguagens de programação e consulta para backend e sistemas de baixo nível",
-    items: ["C", "C++", "C#", "JavaScript", "TypeScript", "SQL"]
+    name: "Frontend",
+    iconName: "Layout",
+    description: "Interfaces responsivas e integração com APIs",
+    items: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS"
+    ]
   },
   {
     name: "Backend",
     iconName: "Server",
-    description: "Construção de APIs escaláveis, autenticação segura e padrões de arquitectura",
-    items: ["Node.js", "NestJS", "Express.js", "APIs REST", "Autenticação JWT", "OAuth2", "Clean Architecture"]
+    description: "APIs, autenticação e arquitectura de software",
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express.js",
+      "APIs REST",
+      "JWT",
+      "OAuth2"
+    ]
   },
   {
     name: "Bases de dados",
     iconName: "Database",
-    description: "Modelação relacional, integridade de dados e mapeamento objecto-relacional",
-    items: ["PostgreSQL", "Prisma ORM", "TypeORM", "Modelação de Dados"]
+    description: "Modelação e gestão de dados",
+    items: [
+      "PostgreSQL",
+      "MariaDB",
+      "MongoDB",
+      "SQL",
+      "Prisma ORM",
+      "TypeORM"
+    ]
   },
   {
-    name: "DevOps e sistemas",
+    name: "DevOps e infraestrutura",
     iconName: "Terminal",
-    description: "Ambientes conteinerizados, administração Linux e controlo de versões",
-    items: ["Docker", "Docker Compose", "Linux", "Bash", "Sistemas Unix", "Redes POSIX", "Git e GitHub"]
+    description: "Ambientes, redes e administração de sistemas",
+    items: [
+      "Linux",
+      "Docker",
+      "Docker Compose",
+      "Nginx",
+      "Bash",
+      "Git e GitHub",
+      "Windows Server",
+      "Redes"
+    ]
   },
   {
-    name: "Inteligência Artificial",
+    name: "Outras tecnologias",
     iconName: "Sparkles",
-    description: "Integração de modelos generativos, pesquisa semântica e prototipagem ágil",
-    items: ["APIs Anthropic e Gemini", "Pesquisa Semântica", "Prototipagem com IA", "Análise de Dados"]
+    description: "IA aplicada, programação de sistemas e comunicação visual",
+    items: [
+      "APIs Gemini e Anthropic",
+      "Pesquisa semântica",
+      "C",
+      "C++",
+      "C#",
+      "Motion design"
+    ]
   }
 ];
 
@@ -96,12 +130,15 @@ export interface Project {
   id: string;
   name: string;
   subtitle: string;
-  category: "Full Stack & IA" | "DevOps & Infra" | "Sistemas & C/C++" | "Sistemas & Gestão";
+  category: string;
+  status?: "in_development" | "completed" | "archived";
+  featured?: boolean;
   summary: string;
   coverImage?: string;
   videoUrl?: string;
   galleryImages?: string[];
   problem: string;
+  contribution?: string[];
   architecture: string;
   features: string[];
   tech: string[];
@@ -112,10 +149,227 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "emoi",
+    name: "EMO.I",
+    subtitle: "Catálogo online de produtos tecnológicos",
+    category: "Produto web",
+    status: "completed",
+    featured: true,
+    summary: "Website-catálogo de uma marca angolana de tecnologia: categorias, pesquisa, promoções e encomenda directa pelo WhatsApp.",
+    coverImage: "projects/emoi.webp",
+    videoUrl: "motion/emoi.mp4",
+    galleryImages: [
+      "projects/emoi.webp",
+      "projects/emoi-mobile.webp"
+    ],
+    problem: "A EMO.I precisava de uma montra online onde os clientes pudessem explorar o catálogo e chegar rapidamente ao contacto com a equipa, sem carrinho nem pagamentos online.",
+    contribution: [
+      "Desenvolvimento da interface e da navegação, para computador e telemóvel",
+      "Estruturação do catálogo por categorias, destaques e promoções",
+      "Integração da encomenda por WhatsApp, com produto, preço e link já preenchidos",
+      "Motion design do vídeo de apresentação da marca"
+    ],
+    architecture: "Aplicação Next.js com imagens de produtos servidas a partir do Supabase, área administrativa e publicação na Vercel.",
+    features: [
+      "Catálogo com categorias: Gaming, Casa Inteligente, Impressão 3D e Ferramentas",
+      "Pesquisa de produtos, promoções e produtos em destaque",
+      "Pedido de encomendas internacionais explicado em quatro passos",
+      "Secções de parceiros, momentos e dicas de tecnologia"
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "Vercel"
+    ],
+    learnings: "",
+    demo: "https://www.emoinovador.com/"
+  },
+  {
+    id: "mambos",
+    name: "Mambos de Saúde",
+    subtitle: "Catálogo de materiais e equipamentos de saúde",
+    category: "Produto web",
+    status: "completed",
+    featured: true,
+    summary: "Website-catálogo de materiais médicos, equipamentos hospitalares, fisioterapia e medicina dentária, com encomenda por WhatsApp.",
+    coverImage: "projects/mambos.webp",
+    videoUrl: "motion/mambos.mp4",
+    galleryImages: [
+      "projects/mambos.webp",
+      "projects/mambos-mobile.webp"
+    ],
+    problem: "Um negócio de saúde que vendia online precisava de apresentar os produtos de forma organizada e de simplificar o pedido para clientes, profissionais, estudantes e instituições.",
+    contribution: [
+      "Desenvolvimento do website e da interface responsiva",
+      "Organização dos produtos por especialidade e por promoção",
+      "Fluxo de encomenda em três passos, concluído no WhatsApp",
+      "Motion design do vídeo vertical de promoção"
+    ],
+    architecture: "Aplicação Next.js com Tailwind CSS, área administrativa e publicação na Vercel.",
+    features: [
+      "Catálogo com filtros por categoria e pesquisa",
+      "Produtos com preço, promoção ou preço sob consulta",
+      "Mensagem de encomenda já escrita, com produto e preço",
+      "Secções de parceiros, dicas de saúde e contactos"
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    learnings: "",
+    demo: "https://www.mambosdesaude.com/"
+  },
+  {
+    id: "kupala",
+    name: "Kupala Solution",
+    subtitle: "Website institucional e captação de clientes",
+    category: "Produto web",
+    status: "completed",
+    featured: true,
+    summary: "Website da Kupala Solution: apresenta os serviços, mostra o trabalho feito e transforma visitas em pedidos de orçamento.",
+    coverImage: "projects/kupala.webp",
+    videoUrl: "motion/kupala.mp4",
+    galleryImages: [
+      "projects/kupala.webp",
+      "projects/kupala-mobile.webp"
+    ],
+    problem: "A Kupala precisava de apresentar os serviços com clareza, aplicar a nova identidade visual e receber pedidos de orçamento bem estruturados.",
+    contribution: [
+      "Desenvolvimento full-stack do website, da interface à publicação",
+      "Aplicação da identidade visual da marca em toda a página",
+      "Formulário validado que envia o pedido directamente para o WhatsApp",
+      "Motion design do vídeo institucional"
+    ],
+    architecture: "Website de página única em Next.js e TypeScript, com componentes React, estilos em Tailwind CSS e publicação na Vercel.",
+    features: [
+      "Seis serviços com detalhe do que está incluído",
+      "Casos de projecto com necessidade, solução e tecnologias",
+      "Formulário de orçamento validado",
+      "Layout adaptado a telemóvel, tablet e computador"
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    learnings: "",
+    demo: "https://kupala-solution.vercel.app/"
+  },
+  {
+    id: "dsmvaz-attendance",
+    name: "DMS VAZ Attendance",
+    subtitle: "Controlo de presenças com QR Code",
+    category: "Sistema interno",
+    status: "in_development",
+    featured: true,
+    summary: "Sistema web para digitalizar o registo de presenças dos Recursos Humanos da D.S.M.VAZ, até aqui feito em papel.",
+    coverImage: "projects/dsmvaz.webp",
+    galleryImages: [
+      "projects/dsmvaz.webp",
+      "projects/dsmvaz-mobile.webp"
+    ],
+    problem: "O registo de presenças em papel dificulta a consulta do histórico, a validação das entradas e saídas e a preparação de relatórios.",
+    contribution: [
+      "Em curso: substituição do registo em papel por registo digital",
+      "Planeamento da solução com QR Codes individuais e painel administrativo",
+      "Desenvolvimento da aplicação web"
+    ],
+    architecture: "Aplicação Next.js com validação dos registos no servidor, códigos QR revogáveis e permissões aplicadas ao nível da base de dados.",
+    features: [
+      "Registo de entradas e saídas por QR Code",
+      "Histórico auditado",
+      "Relatórios em PDF e Excel",
+      "Acesso reservado a utilizadores autorizados"
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "QR Code"
+    ],
+    learnings: "",
+    demo: "https://dsmvaz.vercel.app/"
+  },
+  {
+    id: "dms-print",
+    name: "DMS Print",
+    subtitle: "Impressão centralizada para a empresa",
+    category: "Sistema interno",
+    status: "in_development",
+    featured: true,
+    summary: "Solução para enviar documentos para impressão a partir do browser, pensada para reduzir a dependência da configuração de cada computador.",
+    coverImage: "projects/dmsprint.webp",
+    galleryImages: [
+      "projects/dmsprint.webp",
+      "projects/dmsprint-mobile.webp"
+    ],
+    problem: "A impressão partilhada em Windows gerava problemas recorrentes de comunicação e de instalação de drivers nos computadores da D.S.M.VAZ.",
+    contribution: [
+      "Diagnóstico dos problemas de impressão em rede",
+      "Proposta de arquitectura para uma solução de impressão centralizada",
+      "Desenvolvimento da aplicação web de envio de documentos"
+    ],
+    architecture: "Interface web em Next.js com contas criadas pelo administrador. A arquitectura de impressão centralizada está em desenvolvimento.",
+    features: [
+      "Envio de documentos para impressão a partir do browser",
+      "Contas geridas pelo administrador"
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS"
+    ],
+    learnings: "",
+    demo: "https://dms-print-web.vercel.app/"
+  },
+  {
+    id: "pharmia",
+    name: "PharmIA",
+    subtitle: "Pesquisa farmacêutica com IA",
+    category: "Full-stack & IA",
+    status: "completed",
+    featured: true,
+    summary: "Aplicação full-stack que encontra produtos farmacêuticos a partir de sintomas descritos em linguagem natural.",
+    coverImage: "projects/pharmia.webp",
+    problem: "Pesquisar por palavras-chave falha quando a pessoa descreve o que sente, e não o nome do produto. A aplicação interpreta a intenção, sem substituir a avaliação de um profissional de saúde.",
+    contribution: [
+      "Interface em React com integração da API",
+      "API REST em Express, organizada em MVC",
+      "Pesquisa semântica com embeddings e similaridade de cosseno",
+      "Autenticação com JWT e verificação por email"
+    ],
+    architecture: "Frontend React e API Express em MVC. As descrições são convertidas em embeddings com o Google Gemini, comparadas por similaridade de cosseno com os produtos no MongoDB, e a resposta é devolvida em JSON estruturado.",
+    features: [
+      "Interpretação de sintomas em linguagem comum",
+      "Sugestão dos cinco produtos mais próximos",
+      "Respostas estruturadas em JSON geradas pelo Gemini",
+      "Registo de utilizadores com código de verificação por email"
+    ],
+    tech: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Google Gemini",
+      "JWT"
+    ],
+    learnings: "Trabalhar com embeddings, obter respostas estruturadas de modelos generativos e separar responsabilidades entre camadas.",
+    github: "https://github.com/paulozombelacardoso/PharmIA"
+  },
+  {
     id: "discover-angola",
     name: "Discover Angola",
     subtitle: "Plataforma de Turismo Inteligente & IA",
     category: "Full Stack & IA",
+    status: "completed",
+    featured: false,
     summary:
       "Plataforma tecnológica para promoção do turismo sustentável e descoberta de destinos em Angola, integrando pesquisa assistida por Inteligência Artificial e reservas de guias locais.",
     coverImage: "Discover_Angola/Discover_Angola.jpg",
@@ -132,16 +386,18 @@ export const projects: Project[] = [
     ],
     tech: ["TypeScript", "React", "Node.js", "APIs de IA", "REST API", "Tailwind CSS"],
     learnings:
-      "Desenho de soluções tecnológicas orientadas a impacto social, integração de modelos de IA na experiência do utilizador e tratamento de recursos multimédia para alta velocidade de carregamento.",
-    github: "https://github.com/paulozombelacardoso"
+      "Desenho de soluções tecnológicas orientadas a impacto social, integração de modelos de IA na experiência do utilizador e tratamento de recursos multimédia para alta velocidade de carregamento."
   },
   {
     id: "inception",
     name: "Inception",
     subtitle: "Infraestrutura Conteinerizada (42 Luanda)",
     category: "DevOps & Infra",
+    status: "completed",
+    featured: false,
     summary:
       "Infraestrutura de múltiplos serviços orquestrada com Docker Compose, composta por Nginx com TLS seguro, WordPress e MariaDB em ambiente Linux rigoroso.",
+    coverImage: "inception/Inception-poster.webp",
     videoUrl: "inception/Inception.webm",
     problem:
       "Garantir a orquestração reprodutível, segura e isolada de uma pilha de serviços web em ambiente Linux, respeitando o padrão da 42 de criar imagens personalizadas sem recurso a contentores pré-prontos do Docker Hub.",
@@ -156,17 +412,19 @@ export const projects: Project[] = [
     tech: ["Docker", "Docker Compose", "Linux", "Nginx", "MariaDB", "WordPress", "Bash"],
     learnings:
       "Administração aprofundada de sistemas Linux, desenho de redes de contentores, gestão de certificados TLS e princípios essenciais de Infraestrutura como Código (IaC).",
-    github: "https://github.com/paulozombelacardoso"
+    github: "https://github.com/paulozombelacardoso/Inception"
   },
   {
     id: "proteja-imel",
     name: "PROTEJA — Gestão de Seguros",
     subtitle: "Projecto Académico de Fim de Curso (IMEL)",
     category: "Sistemas & Gestão",
+    status: "completed",
+    featured: false,
     summary:
       "Sistema de informação para emissão de apólices, acompanhamento de segurados e controlo de sinistros, desenvolvido e defendido com sucesso perante o júri técnico do IMEL.",
     coverImage: "IMEL/ProjectoFimCurso_Proteja.jpg",
-    galleryImages: ["IMEL/ProjectoFimCurso_Proteja.jpg", "IMEL/ft_defesa.jpg"],
+    galleryImages: ["IMEL/ProjectoFimCurso_Proteja.jpg", "IMEL/imel-fachada.webp"],
     problem:
       "Necessidade de modernizar e automatizar os fluxos operacionais de mediação e gestão de apólices e sinistros, substituindo processos manuais propensos a incoerências.",
     architecture:
@@ -175,43 +433,22 @@ export const projects: Project[] = [
       "Registo e emissão estruturada de apólices de seguro",
       "Gestão do ciclo de vida de sinistros e indemnizações",
       "Modelação de dados relacional e relatórios de processo",
-      "Apresentado e defendido com distinção na conclusão do curso no IMEL"
+      "Defendido na Prova de Aptidão Profissional do IMEL, classificada com 18 valores"
     ],
     tech: ["Bases de Dados Relacionais", "Modelação de Dados", "SQL", "Sistemas de Informação", "Análise de Processos"],
     learnings:
-      "Tradução de requisitos de negócio e enquadramento regulatório em modelos de software eficientes, combinando competências de gestão com engenharia de sistemas.",
-    github: "https://github.com/paulozombelacardoso"
-  },
-  {
-    id: "pharmia",
-    name: "PharmIA",
-    subtitle: "Pesquisa Farmacêutica com IA Semântica",
-    category: "Full Stack & IA",
-    summary:
-      "Aplicação full-stack que utiliza Inteligência Artificial e pesquisa semântica para localizar produtos farmacêuticos a partir de sintomas descritos em linguagem natural.",
-    coverImage: "pharma_IA/AI-Powered Semantic Health Search.png",
-    problem:
-      "Dificuldade na localização rápida e orientada de produtos farmacêuticos adequados com base na linguagem natural do utilizador, assegurando informação clara sem substituir a avaliação profissional médica.",
-    architecture:
-      "Arquitectura MVC modular com serviços desacoplados e consumo de APIs de IA (Gemini/Anthropic), validando e estruturando os resultados em esquemas estritos.",
-    features: [
-      "Interpretação semântica de sintomas descritos em linguagem comum",
-      "Recomendação estruturada de produtos e orientações farmacêuticas",
-      "Arquitectura MVC modular com separação de camadas de domínio e controladores",
-      "Consumo seguro de APIs de IA generativa com validação de formato"
-    ],
-    tech: ["TypeScript", "Node.js", "APIs de IA", "Pesquisa Semântica", "REST API", "MVC"],
-    learnings:
-      "Engenharia de prompts para saídas JSON determinísticas, gestão de latência em APIs de IA e desenho de interfaces limpas focadas no utilizador.",
-    github: "https://github.com/paulozombelacardoso"
+      "Tradução de requisitos de negócio e enquadramento regulatório em modelos de software eficientes, combinando competências de gestão com engenharia de sistemas."
   },
   {
     id: "minishell",
     name: "Minishell",
     subtitle: "Shell Unix POSIX em C (42 Luanda)",
     category: "Sistemas & C/C++",
+    status: "completed",
+    featured: false,
     summary:
       "Implementação em C de uma shell Unix com suporte à execução de binários, pipelines encadeados, redireccionamentos de I/O e gestão de sinais POSIX.",
+    coverImage: "Minishell/MINISHELL-poster.webp",
     videoUrl: "Minishell/MINISHELL.mp4",
     problem:
       "Compreender detalhadamente o funcionamento interno de um interpretador de comandos POSIX: ciclo de vida de processos, gestão de sinais e parsing sintáctico sem bibliotecas de alto nível.",
@@ -225,17 +462,18 @@ export const projects: Project[] = [
     ],
     tech: ["C", "Unix / POSIX", "Gestão de Processos", "File Descriptors", "Signals", "Makefile"],
     learnings:
-      "Programação concorrente de baixo nível em sistemas POSIX, prevenção de fugas de memória (memory leaks) e manipulação precisa de descritores de ficheiros.",
-    github: "https://github.com/paulozombelacardoso"
+      "Programação concorrente de baixo nível em sistemas POSIX, prevenção de fugas de memória (memory leaks) e manipulação precisa de descritores de ficheiros."
   },
   {
     id: "ft_irc",
     name: "ft_irc",
     subtitle: "Servidor IRC RFC 1459 em C++ (42 Luanda)",
     category: "Sistemas & C/C++",
+    status: "completed",
+    featured: false,
     summary:
       "Servidor de chat em tempo real concebido segundo as especificações RFC 1459/2812 do protocolo IRC, com multiplexagem não-bloqueante via syscall poll().",
-    coverImage: "ft_irc/Diagrama de Arquitetura IRC em C++.png",
+    coverImage: "ft_irc/arquitectura.webp",
     problem:
       "Gerir dezenas de clientes em simultâneo através de sockets de rede de forma totalmente assíncrona, assegurando que o servidor nunca bloqueia ao esperar por dados de um utilizador.",
     architecture:
@@ -248,16 +486,18 @@ export const projects: Project[] = [
     ],
     tech: ["C++98", "Sockets TCP/IP", "Multiplexing (poll)", "Protocolo IRC", "Redes"],
     learnings:
-      "Comunicação em rede TCP/IP de baixo nível, fragmentação de pacotes de rede e implementação estrita de protocolos standard de comunicação.",
-    github: "https://github.com/paulozombelacardoso"
+      "Comunicação em rede TCP/IP de baixo nível, fragmentação de pacotes de rede e implementação estrita de protocolos standard de comunicação."
   },
   {
     id: "cub3d",
     name: "Cub3D",
     subtitle: "Motor Gráfico Raycasting em C (42 Luanda)",
     category: "Sistemas & C/C++",
+    status: "completed",
+    featured: false,
     summary:
       "Motor gráfico tridimensional interactivo em tempo real em C baseado no algoritmo de raycasting, inspirado no clássico jogo Wolfenstein 3D.",
+    coverImage: "Cub3D/cub3D-poster.webp",
     videoUrl: "Cub3D/cub3D.mp4",
     problem:
       "Projectar e renderizar um ambiente tridimensional interactivo a partir de uma matriz bidimensional de mapa em tempo real com alta taxa de fotogramas por segundo.",
@@ -271,8 +511,7 @@ export const projects: Project[] = [
     ],
     tech: ["C", "Raycasting", "MiniLibX", "Álgebra Linear", "Gestão de Memória"],
     learnings:
-      "Matemática aplicada a computação gráfica, optimização de buffers de píxeis e gestão rigorosa de memória em C.",
-    github: "https://github.com/paulozombelacardoso"
+      "Matemática aplicada a computação gráfica, optimização de buffers de píxeis e gestão rigorosa de memória em C."
   }
 ];
 
@@ -294,22 +533,65 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     id: "kupala",
-    role: "Backend Developer (Freelancer)",
+    role: "Full-Stack Developer (Freelancer)",
     company: "Kupala Solution",
     companyLogo: "kupala/kupala-perfil-verde.png",
     period: "06/2024 – Presente",
     location: "Luanda, Angola",
-    summary:
-      "Desenvolvimento de arquitecturas backend modulares, APIs REST seguras e sistemas de gestão empresarial utilizando NestJS, TypeScript, PostgreSQL e Docker.",
+    summary: "Desenvolvimento de websites, aplicações web e sistemas de gestão para empresas e pequenos negócios, da interface à publicação.",
     bullets: [
-      "Concepção e implementação de arquitecturas backend modulares em NestJS e TypeScript para sistemas empresariais destinados a negócios locais.",
-      "Desenvolvimento de APIs REST com autenticação JWT e OAuth2, aplicando princípios de Clean Architecture.",
-      "Aplicação de boas práticas de segurança, validação de inputs e protecção contra vulnerabilidades comuns como CSRF.",
-      "Modelação e integração de bases de dados PostgreSQL com Prisma ORM, garantindo integridade e alto rendimento de consultas.",
-      "Conteinerização de aplicações com Docker, padronizando ambientes de desenvolvimento e facilitando o deployment."
+      "Interfaces responsivas em React, Next.js e Tailwind CSS para produtos já publicados, como a EMO.I, a Mambos de Saúde e o website da Kupala.",
+      "APIs REST em NestJS e TypeScript, integradas com o frontend.",
+      "Autenticação com JWT e OAuth2, validação de dados e protecção contra CSRF.",
+      "Modelação de bases de dados PostgreSQL com Prisma ORM.",
+      "Aplicações em contentores Docker, publicação e configuração de ambientes de produção.",
+      "Motion design para apresentar os produtos desenvolvidos."
     ],
-    tech: ["NestJS", "TypeScript", "Node.js", "PostgreSQL", "Prisma ORM", "Docker", "JWT", "OAuth2", "REST APIs"],
-    photos: ["kupala/kupala-site.png"]
+    tech: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "Node.js",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Docker"
+    ],
+    photos: [
+      "projects/kupala.webp",
+      "projects/emoi.webp",
+      "projects/mambos.webp"
+    ]
+  },
+  {
+    id: "dsmvaz",
+    role: "IT Support / IT Consultant",
+    company: "D.S.M.VAZ (DMS VAZ)",
+    companyLogo: "projects/dsmvaz-logo.webp",
+    period: "Actual",
+    location: "Luanda, Angola",
+    summary: "Apoio e melhoria da infraestrutura tecnológica e dos processos internos de uma empresa de trânsito e despacho.",
+    bullets: [
+      "Infraestrutura: levantamento e documentação da rede, diagnóstico de conectividade e análise de utilizadores, permissões e pastas partilhadas em Windows Server.",
+      "Suporte: configuração e resolução de problemas em computadores Windows dos colaboradores.",
+      "Impressão: configuração de impressoras partilhadas em rede e resolução de falhas de comunicação e de drivers.",
+      "Serviços corporativos: diagnóstico do domínio e do email institucional, com análise de DNS e alojamento, e apoio na recuperação dos serviços.",
+      "Em desenvolvimento: sistema web de controlo de presenças com QR Code, para substituir o registo em papel dos Recursos Humanos.",
+      "Em desenvolvimento: DMS Print, solução de impressão centralizada, a partir de uma proposta de arquitectura própria."
+    ],
+    tech: [
+      "Windows Server",
+      "Redes",
+      "DNS",
+      "Suporte Técnico",
+      "Next.js",
+      "Análise de Sistemas"
+    ],
+    photos: [
+      "projects/dsmvaz.webp",
+      "projects/dmsprint.webp"
+    ]
   },
   {
     id: "hackathon-tourism",
@@ -322,7 +604,7 @@ export const experiences: Experience[] = [
     bullets: [
       "Participação na concepção técnica e na prototipagem da solução de turismo inteligente.",
       "Contribuição para o desenho da arquitectura de software e funcionalidades de Inteligência Artificial orientadas à experiência dos visitantes.",
-      "Análise de dados turísticos e desenvolvimento de algoritmos de recomendação contextualizada de destinos.",
+      "Participação na análise de dados de turismo para gerar recomendações a viajantes e decisores.",
       "Apresentação da solução perante júri especializado, obtendo o prémio de equipa vencedora."
     ],
     tech: ["Inteligência Artificial", "Arquitectura de Software", "Análise de Dados", "Prototipagem Ágil"],
@@ -352,10 +634,10 @@ export const experiences: Experience[] = [
     ],
     tech: ["Inteligência Artificial", "Inovação", "Arquitectura Técnica", "Incubação"],
     photos: [
-      "hackton_Tigra/1.jpg",
-      "hackton_Tigra/2.jpg",
-      "hackton_Tigra/3.jpg",
-      "hackton_Tigra/4.png"
+      "hackton_Tigra/1.webp",
+      "hackton_Tigra/2.webp",
+      "hackton_Tigra/3.webp",
+      "hackton_Tigra/4.webp"
     ],
     certificateFile: "certificates/TigraCubs.jpg",
     certificateLabel: "Certificado Tigra Cubs 2026 — Começa em Ti"
@@ -374,26 +656,27 @@ export const educationList: EducationItem[] = [
   {
     school: "42 Luanda",
     degree: "Engenharia de Software",
-    period: "Em curso",
+    period: "06/2025 – Em curso",
     description:
       "Formação prática intensiva orientada a projectos do mundo real e aprendizagem colaborativa entre pares (peer-to-peer).",
     bullets: [
       "Algoritmos, estruturas de dados e programação de baixo nível em C e C++",
       "Sistemas operativos Unix/Linux, concorrência, processos e redes",
-      "Arquitectura de software, desenvolvimento backend e conteinerização com Docker",
+      "Arquitectura de software e infraestrutura em contentores com Docker",
       "Autonomia técnica, depuração metódica e resolução de problemas complexos"
     ]
   },
   {
     school: "Instituto Médio de Economia de Luanda (IMEL)",
     degree: "Técnico Médio em Informática de Gestão",
-    period: "Concluído",
+    period: "Concluído em 2024",
     description:
       "Formação técnica que conjuga tecnologias de informação, gestão empresarial e organização de processos de negócio.",
     bullets: [
       "Bases de dados relacionais e modelação de sistemas de informação",
       "Redes de computadores, infraestrutura e administração de sistemas",
-      "Programação aplicada à gestão e automatização de processos empresariais"
+      "Programação aplicada à gestão e automatização de processos empresariais",
+      "Prova de Aptidão Profissional classificada com 18 valores"
     ]
   }
 ];
@@ -421,7 +704,7 @@ export const certificatesList: CertificateItem[] = [
   {
     id: "cert-node-ai",
     title: "Node.js com IA Generativa na Prática",
-    issuer: "Formação Técnica Especializada",
+    issuer: "Rocketseat",
     date: "2026",
     file: "certificates/Certificate_Node.js com IA Generativa na prática.pdf",
     thumbnail: "certificates/thumb_node_ai.jpg"
@@ -448,14 +731,15 @@ export const certificatesList: CertificateItem[] = [
     id: "cert-imel",
     title: "Técnico Médio em Informática de Gestão",
     issuer: "Instituto Médio de Economia de Luanda (IMEL)",
-    date: "Concluído",
-    file: "certificates/Certificado_IMEL.pdf",
-    thumbnail: "certificates/thumb_imel.jpg"
+    date: "06/2024",
+    file: "certificates/imel-certificado.webp",
+    isImage: true,
+    thumbnail: "certificates/imel-certificado.webp"
   },
   {
     id: "cert-time",
     title: "Certificado de Gestão de Tempo",
-    issuer: "Desenvolvimento Profissional",
+    issuer: "Rocketseat",
     date: "2026",
     file: "certificates/Certificado_Gestão de Tempo.pdf",
     thumbnail: "certificates/thumb_gestao_tempo.jpg"

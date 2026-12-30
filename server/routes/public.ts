@@ -82,12 +82,12 @@ async function buildPortfolio(lang: Lang) {
   const profileRow = await db.prepare("SELECT * FROM profile WHERE id = 1").get();
   const profileContent = profileRow ? pickLocale<any>(parseJson(profileRow.content, {}), lang) : {};
   const activeCv = await db.prepare("SELECT * FROM cvs WHERE is_active = TRUE LIMIT 1").get();
-  const cvFile = activeCv?.file_url || "cv/Paulo_Cardoso_CV.pdf";
+  const cvFile = activeCv?.file_url || (lang === "en" ? "cv/Paulo_Cardoso_CV_EN.pdf" : "cv/Paulo_Cardoso_CV.pdf");
   const githubUrl = profileRow?.github_url || defaultSettings.social.github;
 
   const profile = {
     name: profileContent.name || "Paulo Cardoso",
-    title: profileContent.title || "Software Engineer",
+    title: profileContent.title || "Full-Stack Software Developer",
     lead: profileContent.lead || "",
     rotatingLeads: Array.isArray(profileContent.rotatingLeads) ? profileContent.rotatingLeads : [],
     shortBio: profileContent.shortBio || "",
@@ -123,6 +123,7 @@ async function buildPortfolio(lang: Lang) {
       videoUrl: row.video_url || undefined,
       galleryImages: parseArray(row.gallery),
       problem: content.problem || "",
+      contribution: Array.isArray(content.contribution) ? content.contribution : [],
       architecture: content.architecture || "",
       features: Array.isArray(content.features) ? content.features : [],
       tech: localizedArray(row.technologies, lang),

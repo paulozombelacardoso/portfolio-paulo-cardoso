@@ -104,6 +104,7 @@ export const resources: ResourceDef[] = [
       { type: "text", key: "subtitle", label: "Subtítulo" },
       { type: "textarea", key: "summary", label: "Descrição", rows: 4 },
       { type: "textarea", key: "problem", label: "Problema", rows: 4 },
+      { type: "list", key: "contribution", label: "Contribuição", multiline: true },
       { type: "textarea", key: "architecture", label: "Arquitectura", rows: 4 },
       { type: "list", key: "features", label: "Funcionalidades", multiline: true },
       { type: "textarea", key: "learnings", label: "Aprendizagens", rows: 3 }
@@ -122,7 +123,7 @@ export const resources: ResourceDef[] = [
       startedAt: "",
       completedAt: "",
       sortOrder: 0,
-      content: { pt: { name: "", subtitle: "", summary: "", problem: "", architecture: "", features: [], learnings: "" }, en: {} }
+      content: { pt: { name: "", subtitle: "", summary: "", problem: "", contribution: [], architecture: "", features: [], learnings: "" }, en: {} }
     })
   },
   {

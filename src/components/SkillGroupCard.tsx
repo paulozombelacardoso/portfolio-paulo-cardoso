@@ -1,5 +1,5 @@
 import React from "react";
-import { Code2, Server, Database, Terminal, Sparkles } from "lucide-react";
+import { Code2, Server, Database, Terminal, Sparkles, Layout } from "lucide-react";
 import { StackCategory } from "../data";
 import { getTechIconUrl, getTechSlug } from "../techIcons";
 
@@ -14,6 +14,8 @@ export function SkillGroupCard({ category, className = "", style }: SkillGroupCa
     switch (name) {
       case "Code2":
         return <Code2 size={18} />;
+      case "Layout":
+        return <Layout size={18} />;
       case "Server":
         return <Server size={18} />;
       case "Database":
@@ -28,7 +30,7 @@ export function SkillGroupCard({ category, className = "", style }: SkillGroupCa
   };
 
   return (
-    <div className={`stack-card ${className}`} style={style} tabIndex={0}>
+    <div className={`stack-card ${className}`} style={style}>
       <div className="stack-head">
         <div className="stack-icon-wrap">{getIcon(category.iconName)}</div>
         <div>

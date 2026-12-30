@@ -40,14 +40,14 @@ import { DetailModal } from "./components/DetailModal";
 import { ProjectCard } from "./components/ProjectCard";
 import { ExperienceCard } from "./components/ExperienceCard";
 import { SkillGroupCard } from "./components/SkillGroupCard";
-import { AboutCardsCarousel } from "./components/AboutCardsCarousel";
-import { AnimatedLead } from "./components/AnimatedLead";
+import { FeaturedProject } from "./components/FeaturedProject";
+import { VideoFigure } from "./components/VideoFigure";
 import { useScrollReveal } from "./hooks/useScrollReveal";
 import { getTechIconUrl, getTechSlug } from "./techIcons";
 import { usePortfolio } from "./usePortfolio";
 
 /** Secções reordenáveis/ocultáveis a partir do painel admin (Configurações). */
-const DEFAULT_SECTION_ORDER = ["about", "stack", "projects", "experience", "education", "courses", "publications", "contact"];
+const DEFAULT_SECTION_ORDER = ["about", "projects", "stack", "experience", "education", "courses", "publications", "contact"];
 const DEFAULT_HIDDEN = new Set(["courses", "publications"]);
 
 type Theme = "system" | "light" | "dark";
@@ -118,6 +118,10 @@ export default function App() {
   const currentCerts = portfolio?.certificatesList ?? getCertificatesList(lang);
   const currentCourses = portfolio?.courses ?? [];
   const currentPublications = portfolio?.publications ?? [];
+
+  const featuredProjects = currentProjects.filter((project) => project.featured);
+  const otherProjects = currentProjects.filter((project) => !project.featured);
+  const motionProjects = featuredProjects.filter((project) => project.videoUrl?.startsWith("motion/"));
 
   const sectionSettings = portfolio?.sections;
   const orderedSections = sectionSettings
@@ -229,33 +233,26 @@ export default function App() {
     about: (
         <section id="about" className="section">
           <div className="section-head">
-            <span className="section-kicker">{t.about.kicker}</span>
             <h2 className="section-title">{t.about.title}</h2>
           </div>
 
           <div className="about-wrap">
-            <p className="about-text-lead">{t.about.lead}</p>
-            <p className="about-text">{t.about.text}</p>
-
-            <AboutCardsCarousel
-              cards={[
-                {
-                  num: "01",
-                  title: t.about.meta1Title,
-                  desc: t.about.meta1Desc
-                },
-                {
-                  num: "02",
-                  title: t.about.meta2Title,
-                  desc: t.about.meta2Desc
-                },
-                {
-                  num: "03",
-                  title: t.about.meta3Title,
-                  desc: t.about.meta3Desc
-                }
-              ]}
-            />
+            <div className="about-copy">
+              <p className="about-text-lead">{t.about.lead}</p>
+              <p className="about-text">{t.about.text}</p>
+            </div>
+            <dl className="about-areas">
+              {[
+                [t.about.meta1Title, t.about.meta1Desc],
+                [t.about.meta2Title, t.about.meta2Desc],
+                [t.about.meta3Title, t.about.meta3Desc]
+              ].map(([title, desc]) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{desc}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
     ),
@@ -263,7 +260,6 @@ export default function App() {
     stack: (
         <section id="stack" className="section">
           <div className="section-head reveal-card">
-            <span className="section-kicker">{t.stack.kicker}</span>
             <h2 className="section-title">{t.stack.title}</h2>
             <p className="section-desc">{t.stack.desc}</p>
           </div>
@@ -284,31 +280,58 @@ export default function App() {
     projects: (
         <section id="projects" className="section">
           <div className="section-head reveal-card">
-            <span className="section-kicker">{t.projects.kicker}</span>
             <h2 className="section-title">{t.projects.title}</h2>
             <p className="section-desc">{t.projects.desc}</p>
           </div>
 
-          <div className="projects-grid">
-            {currentProjects.map((proj, idx) => (
-              <ProjectCard
-                key={proj.id}
-                project={proj}
-                onSelect={setSelectedProject}
-                exploreLabel={t.projects.viewDetails}
-                codeLabel={t.projects.code}
-                className="reveal-card"
-                style={{ "--reveal-delay": `${(idx % 2) * 110}ms` } as React.CSSProperties}
-              />
+          <div className="case-list-wrap">
+            {featuredProjects.map((proj) => (
+              <FeaturedProject key={proj.id} project={proj} labels={t.projects} onSelect={setSelectedProject} />
             ))}
           </div>
+
+          {motionProjects.length > 0 && (
+            <div className="motion-block">
+              <h3 className="sub-title">{t.projects.motionTitle}</h3>
+              <p className="section-desc">{t.projects.motionDesc}</p>
+              <div className="motion-row">
+                {motionProjects.map((proj) => (
+                  <VideoFigure
+                    key={proj.id}
+                    src={proj.videoUrl!}
+                    title={proj.name}
+                    caption={t.projects.motionCaption}
+                    portrait={proj.id === "mambos"}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {otherProjects.length > 0 && (
+            <>
+              <h3 className="sub-title">{t.projects.otherTitle}</h3>
+              <p className="section-desc">{t.projects.otherDesc}</p>
+              <div className="projects-grid">
+                {otherProjects.map((proj) => (
+                  <ProjectCard
+                    key={proj.id}
+                    project={proj}
+                    onSelect={setSelectedProject}
+                    exploreLabel={t.projects.viewDetails}
+                    codeLabel={t.projects.code}
+                    className="reveal-card"
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </section>
     ),
     /* 7. Experiência Profissional */
     experience: (
         <section id="experience" className="section">
           <div className="section-head reveal-card">
-            <span className="section-kicker">{t.experience.kicker}</span>
             <h2 className="section-title">{t.experience.title}</h2>
             <p className="section-desc">{t.experience.desc}</p>
           </div>
@@ -331,7 +354,6 @@ export default function App() {
     education: (
         <section id="education" className="section">
           <div className="section-head reveal-card">
-            <span className="section-kicker">{t.education.kicker}</span>
             <h2 className="section-title">{t.education.title}</h2>
           </div>
 
@@ -361,6 +383,24 @@ export default function App() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          <div className="moments">
+            <h3 className="sub-title">{t.education.momentsTitle}</h3>
+            <div className="moments-row">
+              {[
+                ["IMEL/imel-fachada.webp", t.education.momentImel],
+                ["IMEL/imel-momento.webp", t.education.momentImelAlt]
+              ].map(([src, caption]) => (
+                <figure key={src} className="moment-photo">
+                  <button type="button" onClick={() => setEnlargedPhoto({ src, title: caption })}>
+                    <img src={src} alt={caption} loading="lazy" />
+                  </button>
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+              <VideoFigure src="ANGOTIC/angotic.mp4" title="ANGOTIC" caption={t.education.momentAngotic} portrait />
+            </div>
           </div>
 
           <div className="certs-section">
@@ -423,7 +463,6 @@ export default function App() {
     courses: (
         <section id="courses" className="section">
           <div className="section-head reveal-card">
-            <span className="section-kicker">{lang === "pt" ? "Formação Complementar" : "Further Training"}</span>
             <h2 className="section-title">{lang === "pt" ? "Cursos & Workshops" : "Courses & Workshops"}</h2>
           </div>
           <div className="edu-grid">
@@ -465,7 +504,6 @@ export default function App() {
     publications: (
         <section id="publications" className="section">
           <div className="section-head reveal-card">
-            <span className="section-kicker">{lang === "pt" ? "Comunidade" : "Community"}</span>
             <h2 className="section-title">{lang === "pt" ? "Publicações & Eventos" : "Publications & Events"}</h2>
           </div>
           <div className="edu-grid">
@@ -502,7 +540,6 @@ export default function App() {
     contact: (
         <section id="contact" className="section">
           <div className="section-head">
-            <span className="section-kicker">{t.contact.kicker}</span>
             <h2 className="section-title">{t.contact.title}</h2>
             <p className="section-desc">{t.contact.desc}</p>
           </div>
@@ -715,47 +752,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* 2. Barra Lateral de Redes / Perfis (Desktop) */}
-      <aside className="side" aria-label="Perfis Técnicos">
-        <a
-          href={currentProfile.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub de Paulo Cardoso"
-          title="GitHub (@paulozombelacardoso)"
-        >
-          <Github size={18} />
-        </a>
-        <a
-          href={currentProfile.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn de Paulo Cardoso"
-          title="LinkedIn"
-        >
-          <Linkedin size={18} />
-        </a>
-        <a
-          href={currentProfile.leetcode}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LeetCode de Paulo Cardoso"
-          title="LeetCode (PaulCard123)"
-        >
-          <LeetCodeIcon size={18} />
-        </a>
-        <a
-          href={currentProfile.codeforces}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Codeforces de Paulo Cardoso"
-          title="Codeforces (Sunjinwoo42)"
-        >
-          <CodeforcesIcon size={18} />
-        </a>
-        <span className="side-line" />
-      </aside>
-
       <main>
         {/* 3. Hero Section — Apresentação Pessoal */}
         <section id="home" className="hero-section">
@@ -764,19 +760,16 @@ export default function App() {
               <h1 className="hero-name">{currentProfile.name}</h1>
               <h2 className="hero-title">{currentProfile.title}</h2>
 
-              <AnimatedLead
-                phrases={
-                  currentProfile.rotatingLeads && currentProfile.rotatingLeads.length > 0
-                    ? currentProfile.rotatingLeads
-                    : [currentProfile.lead]
-                }
-              />
+              <p className="hero-lead">{currentProfile.lead}</p>
 
               <p className="hero-bio">{currentProfile.shortBio}</p>
 
               <div className="hero-actions">
                 <a className="btn solid" href="#projects">
                   {t.hero.viewProjects}
+                </a>
+                <a className="btn outline" href="#contact">
+                  <Mail size={15} /> {t.hero.contact}
                 </a>
                 <a
                   className="btn outline"
@@ -863,7 +856,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-wrap">
           <div className="footer-left">
-            <span>&copy; {new Date().getFullYear()} <strong>{currentProfile.name}</strong>. Software Engineer.</span>
+            <span>&copy; {new Date().getFullYear()} <strong>{currentProfile.name}</strong>. Full-Stack Software Developer.</span>
             <span className="footer-sub">{currentProfile.location} &bull; 42 Luanda &bull; {t.footer.rights}</span>
           </div>
 
@@ -887,10 +880,15 @@ export default function App() {
             <a href={currentProfile.cvFile} download={currentProfile.cvDownload}>
               CV (PDF)
             </a>
-            &bull;
-            <a href="/admin" rel="nofollow">
-              Admin
-            </a>
+            {/* O painel só existe quando a API está disponível (não no deploy estático). */}
+            {portfolio.source === "api" && (
+              <>
+                &bull;
+                <a href="/admin" rel="nofollow">
+                  Admin
+                </a>
+              </>
+            )}
           </div>
         </div>
       </footer>
@@ -926,7 +924,11 @@ export default function App() {
                 playsInline
                 preload="metadata"
                 className="modal-video-player"
-                poster={activeProject.coverImage}
+                poster={
+                  activeProject.videoUrl.startsWith("motion/")
+                    ? activeProject.videoUrl.replace(/\.\w+$/, "-poster.webp")
+                    : activeProject.coverImage
+                }
               >
                 O seu navegador não suporta a reprodução deste vídeo.
               </video>
@@ -982,13 +984,24 @@ export default function App() {
             <p>{activeProject.problem}</p>
           </div>
 
+          {activeProject.contribution && activeProject.contribution.length > 0 && (
+            <div className="modal-sec">
+              <h4>{t.projects.contribution}</h4>
+              <ul className="modal-bullet-list">
+                {activeProject.contribution.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="modal-sec">
             <h4>{t.projects.architecture}</h4>
             <p>{activeProject.architecture}</p>
           </div>
 
           <div className="modal-sec">
-            <h4>{t.projects.features}</h4>
+            <h4>{activeProject.status === "in_development" ? t.projects.plannedFeatures : t.projects.features}</h4>
             <ul className="modal-bullet-list">
               {activeProject.features.map((f, i) => (
                 <li key={i}>{f}</li>
@@ -1021,15 +1034,23 @@ export default function App() {
             </div>
           </div>
 
-          <div className="modal-sec">
-            <h4>{t.projects.learnings}</h4>
-            <p>{activeProject.learnings}</p>
-          </div>
+          {activeProject.learnings && (
+            <div className="modal-sec">
+              <h4>{t.projects.learnings}</h4>
+              <p>{activeProject.learnings}</p>
+            </div>
+          )}
 
           <div className="modal-actions-footer">
+            {activeProject.demo && (
+              <a className="btn solid" href={activeProject.demo} target="_blank" rel="noopener noreferrer">
+                {activeProject.status === "in_development" ? t.projects.visitRestricted : t.projects.visit}{" "}
+                <ExternalLink size={14} />
+              </a>
+            )}
             {activeProject.github && (
               <a
-                className="btn solid"
+                className="btn outline"
                 href={activeProject.github}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -65,6 +65,7 @@ export const projectLocalized = z.object({
   subtitle: text(220).default(""),
   summary: text(4000).default(""),
   problem: text(6000).default(""),
+  contribution: arrayOfText(30, 600),
   architecture: text(6000).default(""),
   features: arrayOfText(30, 600),
   learnings: text(6000).default("")
