@@ -34,7 +34,7 @@ import {
   Experience,
   CertificateItem
 } from "./data";
-import { Lang, translations } from "./i18n";
+import { Lang, Translations, translations } from "./i18n";
 import { LeetCodeIcon, CodeforcesIcon } from "./components/Icons";
 import { DetailModal } from "./components/DetailModal";
 import { ProjectCard } from "./components/ProjectCard";
@@ -102,6 +102,25 @@ function useLanguage() {
 
   return [lang, setLang] as const;
 }
+
+/** Fotografias e vídeos da secção "Momentos"; as legendas estão em i18n.ts. */
+const MOMENTS: {
+  key: keyof Translations["education"]["moments"];
+  src: string;
+  video?: string;
+  size?: "wide" | "xwide" | "tall";
+  focus?: string;
+}[] = [
+  { key: "edson", src: "momentos/edson-barreto.webp", focus: "50% 24%" },
+  { key: "hackathon", src: "hackton_Turismo/fts/2.jpg", size: "xwide", focus: "50% 50%" },
+  { key: "diploma", src: "momentos/imel-diploma.webp" },
+  { key: "coders", src: "momentos/42-coders04.webp", size: "wide" },
+  { key: "diploma2", src: "momentos/imel-diploma-2.webp" },
+  { key: "imel", src: "IMEL/imel-fachada.webp", size: "tall" },
+  { key: "imelAlt", src: "IMEL/imel-momento.webp" },
+  { key: "ceremony", src: "momentos/imel-cerimonia.mp4", video: "IMEL" },
+  { key: "angotic", src: "ANGOTIC/angotic.mp4", video: "ANGOTIC" }
+];
 
 export default function App() {
   const [theme, setTheme] = useTheme();
@@ -388,18 +407,19 @@ export default function App() {
           <div className="moments">
             <h3 className="sub-title">{t.education.momentsTitle}</h3>
             <div className="moments-row">
-              {[
-                ["IMEL/imel-fachada.webp", t.education.momentImel],
-                ["IMEL/imel-momento.webp", t.education.momentImelAlt]
-              ].map(([src, caption]) => (
-                <figure key={src} className="moment-photo">
-                  <button type="button" onClick={() => setEnlargedPhoto({ src, title: caption })}>
-                    <img src={src} alt={caption} loading="lazy" />
-                  </button>
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              ))}
-              <VideoFigure src="ANGOTIC/angotic.mp4" title="ANGOTIC" caption={t.education.momentAngotic} portrait />
+              {MOMENTS.map((m) => {
+                const caption = t.education.moments[m.key];
+                return m.video ? (
+                  <VideoFigure key={m.key} src={m.src} title={m.video} caption={caption} portrait />
+                ) : (
+                  <figure key={m.key} className={`moment-photo ${m.size ? `is-${m.size}` : ""}`}>
+                    <button type="button" onClick={() => setEnlargedPhoto({ src: m.src, title: caption })}>
+                      <img src={m.src} alt={caption} loading="lazy" style={{ objectPosition: m.focus }} />
+                    </button>
+                    <figcaption>{caption}</figcaption>
+                  </figure>
+                );
+              })}
             </div>
           </div>
 

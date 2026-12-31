@@ -82,9 +82,10 @@ export interface Translations {
     kicker: string;
     title: string;
     momentsTitle: string;
-    momentImel: string;
-    momentImelAlt: string;
-    momentAngotic: string;
+    moments: Record<
+      "edson" | "hackathon" | "coders" | "diploma" | "diploma2" | "ceremony" | "imel" | "imelAlt" | "angotic",
+      string
+    >;
     certsHeading: string;
     confirmed: string;
     viewDoc: string;
@@ -217,9 +218,17 @@ export const translations: Record<Lang, Translations> = {
       kicker: "Educação Contínua",
       title: "Formação e certificados",
       momentsTitle: "Momentos",
-      momentImel: "IMEL, Instituto Médio de Economia de Luanda",
-      momentImelAlt: "No IMEL, em Luanda",
-      momentAngotic: "No Angola ICT Forum",
+      moments: {
+        edson: "Com Edson Barreto, Director do Gabinete de Quadros do Presidente da República, na 42 Luanda",
+        hackathon: "Com os participantes do Hackathon de Turismo Sustentável",
+        coders: "Com os amigos da 42 Luanda, Coders04",
+        diploma: "Com o diploma de Técnico Médio em Informática de Gestão",
+        diploma2: "Entrega de diplomas do IMEL",
+        ceremony: "Cerimónia de entrega de diplomas",
+        imel: "IMEL, Instituto Médio de Economia de Luanda",
+        imelAlt: "No IMEL, em Luanda",
+        angotic: "No Angola ICT Forum"
+      },
       certsHeading: "Certificados e documentos",
       confirmed: "Confirmado",
       viewDoc: "Ver documento",
@@ -351,9 +360,17 @@ export const translations: Record<Lang, Translations> = {
       kicker: "Lifelong Learning",
       title: "Education & certificates",
       momentsTitle: "Moments",
-      momentImel: "IMEL, Instituto Médio de Economia de Luanda",
-      momentImelAlt: "At IMEL, in Luanda",
-      momentAngotic: "At the Angola ICT Forum",
+      moments: {
+        edson: "With Edson Barreto, Director of the Angolan President's Office for Personnel (Gabinete de Quadros), at 42 Luanda",
+        hackathon: "With participants in the Sustainable Tourism Hackathon",
+        coders: "With friends from 42 Luanda, Coders04",
+        diploma: "With my diploma in Management Informatics",
+        diploma2: "IMEL graduation day",
+        ceremony: "Graduation ceremony",
+        imel: "IMEL, Instituto Médio de Economia de Luanda",
+        imelAlt: "At IMEL, in Luanda",
+        angotic: "At the Angola ICT Forum"
+      },
       certsHeading: "Certificates and documents",
       confirmed: "Verified",
       viewDoc: "View document",

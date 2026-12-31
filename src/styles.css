@@ -2525,13 +2525,54 @@ nav a,
   order: 1;
 }
 
+/* Quatro colunas; as fotografias largas ocupam duas ou três, com a mesma altura. */
+.moments {
+  container-type: inline-size;
+}
+
 .moments-row {
-  max-width: 760px;
+  --cols: 4;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 28px 20px;
+  max-width: none;
 }
 
 .moment-photo img,
 .moments-row .video-figure video {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: auto;
+  height: calc((100cqw - (var(--cols) - 1) * 20px) / var(--cols) * 4 / 3);
+}
+
+.moment-photo.is-wide {
+  grid-column: span 2;
+}
+
+.moment-photo.is-xwide {
+  grid-column: span 3;
+}
+
+@media (max-width: 768px) {
+  .moments-row {
+    --cols: 2;
+    grid-auto-flow: dense;
+  }
+
+  .moment-photo.is-wide,
+  .moment-photo.is-xwide,
+  .moment-photo.is-tall {
+    grid-column: 1 / -1;
+  }
+
+  .moment-photo.is-wide img,
+  .moment-photo.is-xwide img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .moment-photo.is-tall img {
+    height: auto;
+    aspect-ratio: 1;
+  }
 }
 
 .exp-has-media {
