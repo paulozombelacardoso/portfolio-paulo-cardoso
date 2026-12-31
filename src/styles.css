@@ -1,5 +1,6 @@
 :root {
   /* Cores Principais: Primária Branca, Secundária Dark */
+  color-scheme: dark;
   --color-primary: #ffffff;
   --color-secondary: #090b0e;
   --color-secondary-surface: #12161f;
@@ -34,6 +35,7 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #f8fafc;
   --bg2: #ffffff;
   --bg3: #f1f5f9;
@@ -59,6 +61,15 @@ html {
   scroll-padding-top: 84px;
 }
 
+/* A página desliza normalmente, mas sem a barra à vista. O painel de administração mantém-na. */
+html:not(:has([class^="adm-"])) {
+  scrollbar-width: none;
+}
+
+html:not(:has([class^="adm-"]))::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
@@ -67,7 +78,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   transition: background-color 0.2s ease, color 0.2s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
